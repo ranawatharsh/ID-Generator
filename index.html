@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HH Goa 2026 — Frame & ID Generator</title>
+    
+    <!-- Meta tags for SEO & Link Preview -->
+    <meta name="description" content="Generate your custom HH Goa 2026 PFP Frame or Builder ID Card instantly. Ready to share on X!">
+    <meta name="theme-color" content="#0A1C13">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@400;600;700;800;900&family=Space+Grotesk:wght@500;700&family=Rozha+One&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #040d08;
+            --bg-card: rgba(10, 30, 20, 0.6);
+            --forest-green: #0f301d;
+            --forest-light: #16462b;
+            --accent-yellow: #FFEE00;
+            --accent-pink: #FF007A;
+            --accent-cyan: #00F0FF;
+            --cream: #FDFBF7;
+            --text-muted: rgba(253, 251, 247, 0.65);
+            --border-color: rgba(255, 238, 0, 0.2);
+            --radius-lg: 24px;
+            --radius-md: 14px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            
+            /* Theme specific colors used in CSS */
+            --theme-glow: rgba(255, 238, 0, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--cream);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 0, 122, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(255, 238, 0, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 60%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* Glass Header */
+        header {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(253, 251, 247, 0.08);
+            backdrop-filter: blur(10px);
+            background: rgba(4, 13, 8, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            color: var(--accent-yellow);
+            text-transform: uppercase;
+        }
+
+        .logo-text span.hindi {
+            color: var(--accent-pink);
+            font-family: 'Rozha One', serif;
+            font-size: 1.9rem;
+            margin: 0 4px;
+            text-transform: none;
+        }
+
+        .tag-version {
+            background: linear-gradient(135deg, var(--accent-pink), #B00050);
+            color: #FFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 0, 122, 0.4);
+        }
+
+        /* App Container */
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 30px 24px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            flex-grow: 1;
+        }
+
+        @media (min-width: 992px) {
+            .container {
+                grid-template-columns: 1.15fr 0.85fr;
+                gap: 40px;
+                align-items: start;
+            }
+        }
+
+        /* Left Column: Interactive Controls Dashboard */
+        .controls-panel {
+            background: var(--bg-card);
+            border: 1px solid rgba(253, 251, 247, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            backdrop-filter: blur(16px);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            position: relative;
+        }
+
+        .controls-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: linear-gradient(90deg, var(--accent-yellow), var(--accent-pink), var(--accent-cyan));
+        }
+
+        .panel-header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 2.2rem;
+            color: #FFF;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .panel-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Format Tab Switcher */
+        .format-switcher {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(4, 13, 8, 0.8);
+            border: 1px solid rgba(253, 251, 247, 0.08);
+            padding: 6px;
+            border-radius: var(--radius-md);
+        }
+
+        .format-tab {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 14px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .format-tab.active {
+            background: var(--forest-light);
+            color: var(--accent-yellow);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Drag-and-Drop Area */
+        .upload-zone {
+            border: 2px dashed rgba(255, 238, 0, 0.4);
+            border-radius: var(--radius-md);
+            padding: 32px 20px;
+            text-align: center;
+            background: rgba(255, 238, 0, 0.01);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-yellow);
+            background: rgba(255, 238, 0, 0.04);
+            transform: translateY(-2px);
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            color: var(--accent-yellow);
+            margin-bottom: 12px;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(255, 238, 0, 0.3)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 12px rgba(255, 238, 0, 0.8)); }
+        }
+
+        .upload-text {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #FFF;
+            margin-bottom: 4px;
+        }
+
+        .upload-subtext {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Form Inputs */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .input-field {
+            width: 100%;
+            background: rgba(4, 13, 8, 0.8);
+            border: 1px solid rgba(253, 251, 247, 0.15);
+            border-radius: 12px;
+            padding: 15px 18px;
+            color: #FFF;
+            font-family: inherit;
+            font-size: 0.98rem;
+            transition: var(--transition);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+            background: rgba(4, 13, 8, 0.95);
+        }
+
+        .input-with-button {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-roll {
+            background: var(--accent-pink);
+            color: #FFF;
+            border: none;
+            border-radius: 12px;
+            padding: 0 20px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-roll:hover {
+            background: #E0006C;
+            transform: scale(1.03);
+            box-shadow: 0 4px 15px rgba(255, 0, 122, 0.3);
+        }
+
+        /* Adjustment Sliders */
+        .slider-control {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        /* Accent Theme Selector Pills */
+        .theme-pills {
+            display: flex;
+            gap: 12px;
+        }
+
+        .theme-pill {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(4, 13, 8, 0.7);
+            border: 1px solid rgba(253, 251, 247, 0.12);
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .theme-pill.active {
+            background: var(--forest-light);
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+            box-shadow: 0 0 15px var(--theme-glow);
+        }
+
+        /* Actions buttons layout */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .btn-action {
+            padding: 18px;
+            border-radius: var(--radius-md);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 900;
+            font-size: 1.05rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-download {
+            background: var(--accent-yellow);
+            color: #040d08;
+            box-shadow: 0 8px 24px rgba(255, 238, 0, 0.2);
+        }
+
+        .btn-download:hover {
+            background: #FFF033;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 238, 0, 0.35);
+        }
+
+        .btn-share {
+            background: rgba(255, 0, 122, 0.15);
+            color: var(--accent-pink);
+            border: 1px solid var(--accent-pink);
+        }
+
+        .btn-share:hover {
+            background: var(--accent-pink);
+            color: #FFF;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(255, 0, 122, 0.3);
+        }
+
+        /* Right Column: Visual Stage */
+        .preview-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: sticky;
+            top: 100px;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            background: #020704;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.8),
+                0 0 50px rgba(255, 238, 0, 0.06);
+            border: 1px solid rgba(253, 251, 247, 0.08);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+            cursor: grab;
+        }
+
+        .canvas-container:active {
+            cursor: grabbing;
+        }
+
+        .canvas-container:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(255, 238, 0, 0.3);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .interaction-tip {
+            margin-top: 16px;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(253, 251, 247, 0.05);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(253, 251, 247, 0.05);
+        }
+
+        .interaction-tip i {
+            color: var(--accent-yellow);
+        }
+
+        footer {
+            margin-top: auto;
+            padding: 35px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(253, 251, 247, 0.05);
+            letter-spacing: 1.5px;
+        }
+
+        footer span {
+            color: var(--accent-pink);
+            font-weight: 700;
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 576px) {
+            .controls-panel {
+                padding: 24px;
+            }
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+            .theme-pills {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-section">
+            <div class="logo-text">Hacker <span class="hindi">गोवा</span> House</div>
+        </div>
+        <div class="tag-version">OCT 28-31 • 2026</div>
+    </header>
+
+    <main class="container">
+        <!-- Dashboard Control Settings (Left Panel) -->
+        <div class="controls-panel">
+            <div class="panel-header">
+                <h1>HH Goa Badge Generator</h1>
+                <p>Customize your attendee passport. Select a layout, adjust your photo directly on the canvas, choose dynamic themes, and download your high-fidelity card.</p>
+            </div>
+
+            <!-- Format Toggle Switch -->
+            <div class="format-switcher">
+                <button class="format-tab active" onclick="switchFormat('badge')" id="tab-badge">
+                    <i class="fa-solid fa-address-card"></i> Format B: Builder Badge
+                </button>
+                <button class="format-tab" onclick="switchFormat('frame')" id="tab-frame">
+                    <i class="fa-solid fa-circle-user"></i> Format A: Profile Frame
+                </button>
+            </div>
+
+            <!-- File Upload dropzone -->
+            <div class="upload-zone" onclick="document.getElementById('fileInput').click()" id="dropZone">
+                <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                <div class="upload-text" id="uploadLabel">Drop your photo here or Browse</div>
+                <div class="upload-subtext">Supports high-res PNG, JPG, WEBP & iPhone HEIC</div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" style="display: none">
+
+            <!-- Scaling controls -->
+            <div class="form-group">
+                <label><i class="fa-solid fa-magnifying-glass-plus"></i> Position & Scaling</label>
+                <div class="slider-control">
+                    <div class="slider-header">
+                        <span>Zoom Scale</span>
+                        <span id="zoom-val">100%</span>
+                    </div>
+                    <input type="range" id="zoomSlider" min="10" max="300" value="100" oninput="updateZoom(this.value)">
+                </div>
+            </div>
+
+            <!-- Card Custom details (Format B Specific) -->
+            <div id="badge-fields-container" style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-signature"></i> Builder Name</label>
+                    <input type="text" id="nameInput" class="input-field" value="Harsh Ranawat" placeholder="Your Name">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-ranking-star"></i> Builder Title / Persona</label>
+                    <div class="input-with-button">
+                        <input type="text" id="titleInput" class="input-field" value="SOLANA SURFER" placeholder="e.g. RUST WIZARD">
+                        <button class="btn-roll" onclick="rollRandomTitle()">
+                            <i class="fa-solid fa-dice"></i> Roll
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-terminal"></i> Role / Stack / Track</label>
+                    <input type="text" id="roleInput" class="input-field" value="Rust / Solidity / Full-stack" placeholder="e.g. Rust / Solidity / Full-stack">
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fa-solid fa-palette"></i> Badge Palette theme</label>
+                    <div class="theme-pills">
+                        <button class="theme-pill active" onclick="setTheme('sunset')" id="theme-sunset">Sunset Glow</button>
+                        <button class="theme-pill" onclick="setTheme('cyber')" id="theme-cyber">Cyber Neon</button>
+                        <button class="theme-pill" onclick="setTheme('monochrome')" id="theme-monochrome">Monochrome</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="actions-grid">
+                <button class="btn-action btn-download" onclick="downloadImage()">
+                    <i class="fa-solid fa-download"></i> Download PNG
+                </button>
+                <button class="btn-action btn-share" onclick="shareToX()">
+                    <i class="fa-brands fa-x-twitter"></i> Share to X
+                </button>
+            </div>
+        </div>
+
+        <!-- Visual Stage Rendering (Right Panel) -->
+        <div class="preview-panel">
+            <div class="canvas-container" id="canvasContainer">
+                <canvas id="mainCanvas"></canvas>
+            </div>
+            <div class="interaction-tip">
+                <i class="fa-solid fa-arrows-up-down-left-right"></i>
+                <span>Drag inside the badge preview to reposition photo</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        CRAFTED FOR BUILDERS AT <span>HACKER HOUSE GOA 2026</span> • #FRAMEINGOA
+    </footer>
+
+    <script>
+        // Titles pool for event badges
+        const TITLES_POOL = [
+            "SOLANA SURFER", "RUST WIZARD", "PROOFS ARCHITECT", "BYTE-CODE PIRATE", 
+            "CONSENSUS CHAD", "SHARD MASTER", "ZERO-KNOWLEDGE GOAT", "BLOCKSPACE SLAYER", 
+            "MEMEPOOL MAVERICK", "GASLESS GOD", "DEEP-DIVE DEV", "MAINNET NINJA", 
+            "ON-CHAIN ALCHEMIST", "DEFI WARRIOR", "PAYMENT PROTOCOL KING", "LIQUIDITY LORD"
+        ];
+
+        // State variables
+        let currentFormat = 'badge'; // 'badge' or 'frame'
+        let currentTheme = 'sunset'; // 'sunset', 'cyber', 'monochrome'
+        let userImage = null;
+        
+        // Image positioning & zooming
+        let imgX = 0;
+        let imgY = 0;
+        let imgScale = 1.0;
+        let baseScale = 1.0;
+        let isDragging = false;
+        let dragStartX = 0;
+        let dragStartY = 0;
+
+        // Canvas Setup
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Initialize App on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            setupCanvasSize();
+            draw();
+            setupDragAndDrop();
+        });
+
+        // Set dimensions depending on format
+        function setupCanvasSize() {
+            if (currentFormat === 'badge') {
+                canvas.width = 800;
+                canvas.height = 1000;
+            } else {
+                canvas.width = 800;
+                canvas.height = 800;
+            }
+            resetImagePosition();
+        }
+
+        // Swapping formats
+        function switchFormat(format) {
+            if (currentFormat === format) return;
+            currentFormat = format;
+
+            // Update toggle active styling
+            document.getElementById('tab-badge').classList.toggle('active', format === 'badge');
+            document.getElementById('tab-frame').classList.toggle('active', format === 'frame');
+
+            // Hide/Show fields
+            document.getElementById('badge-fields-container').style.display = (format === 'badge') ? 'flex' : 'none';
+
+            // Resize canvas & redraw
+            setupCanvasSize();
+            draw();
+        }
+
+        // Handle Theme selection
+        function setTheme(theme) {
+            currentTheme = theme;
+            document.getElementById('theme-sunset').classList.toggle('active', theme === 'sunset');
+            document.getElementById('theme-cyber').classList.toggle('active', theme === 'cyber');
+            document.getElementById('theme-monochrome').classList.toggle('active', theme === 'monochrome');
+            
+            // CSS Theme Glow
+            let glow = 'rgba(255, 238, 0, 0.15)';
+            if (theme === 'cyber') glow = 'rgba(0, 240, 255, 0.15)';
+            if (theme === 'monochrome') glow = 'rgba(255, 255, 255, 0.1)';
+            document.documentElement.style.setProperty('--theme-glow', glow);
+            
+            draw();
+        }
+
+        // Roll Random Title
+        function rollRandomTitle() {
+            const curTitle = document.getElementById('titleInput').value;
+            let newTitle = curTitle;
+            while (newTitle === curTitle) {
+                newTitle = TITLES_POOL[Math.floor(Math.random() * TITLES_POOL.length)];
+            }
+            document.getElementById('titleInput').value = newTitle;
+            draw();
+        }
+
+        // Reset positions to match canvas center
+        function resetImagePosition() {
+            if (!userImage) return;
+            
+            // Calculate base scale to cover the user target slot
+            let targetW, targetH;
+            if (currentFormat === 'badge') {
+                targetW = 540; // width of card picture frame
+                targetH = 490; // height of card picture frame
+            } else {
+                targetW = 800; // full canvas size for PFP
+                targetH = 800;
+            }
+
+            const scaleW = targetW / userImage.width;
+            const scaleH = targetH / userImage.height;
+            baseScale = Math.max(scaleW, scaleH);
+            
+            // Apply scale
+            imgScale = baseScale;
+            document.getElementById('zoomSlider').value = 100;
+            document.getElementById('zoom-val').innerText = '100%';
+
+            // Center image
+            if (currentFormat === 'badge') {
+                imgX = 130 + targetW / 2; // Center of the badge frame slot (X: 130 to 670)
+                imgY = 220 + targetH / 2; // Center of the badge frame slot (Y: 220 to 710)
+            } else {
+                imgX = 400; // Center of Canvas
+                imgY = 400;
+            }
+        }
+
+        // Real-time Slider Zoom
+        function updateZoom(val) {
+            const percent = parseInt(val) / 100;
+            imgScale = baseScale * percent;
+            document.getElementById('zoom-val').innerText = val + '%';
+            draw();
+        }
+
+        // Setup Drag/Drop File Input & HEIC support
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.style.borderColor = 'var(--accent-pink)';
+                dropZone.style.background = 'rgba(255, 0, 122, 0.05)';
+            });
+
+            dropZone.addEventListener('dragleave', () => {
+                dropZone.style.borderColor = 'rgba(255, 238, 0, 0.4)';
+                dropZone.style.background = 'rgba(255, 238, 0, 0.01)';
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.style.borderColor = 'rgba(255, 238, 0, 0.4)';
+                dropZone.style.background = 'rgba(255, 238, 0, 0.01)';
+                if (e.dataTransfer.files.length) {
+                    handleFile(e.dataTransfer.files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length) {
+                    handleFile(e.target.files[0]);
+                }
+            });
+        }
+
+        async function handleFile(file) {
+            const uploadLabel = document.getElementById('uploadLabel');
+            uploadLabel.innerText = "Processing File...";
+
+            try {
+                let imageSrc;
+                if (file.type === 'image/heic' || file.name.toLowerCase().endsWith('.heic')) {
+                    const blob = await heic2any({ blob: file, toType: 'image/jpeg' });
+                    imageSrc = URL.createObjectURL(blob);
+                } else {
+                    imageSrc = URL.createObjectURL(file);
+                }
+
+                const img = new Image();
+                img.src = imageSrc;
+                img.onload = () => {
+                    userImage = img;
+                    resetImagePosition();
+                    draw();
+                    uploadLabel.innerText = "Upload Complete!";
+                    setTimeout(() => {
+                        uploadLabel.innerText = "Drop your photo here or Browse";
+                    }, 3000);
+                };
+            } catch (err) {
+                console.error(err);
+                alert("Failed to process image. Make sure it's a valid graphic file.");
+                uploadLabel.innerText = "Error, try again";
+            }
+        }
+
+        // --- Interactive Drag/Pan Setup ---
+        const container = document.getElementById('canvasContainer');
+
+        container.addEventListener('mousedown', startDrag);
+        container.addEventListener('touchstart', startDrag, { passive: true });
+
+        window.addEventListener('mousemove', drag);
+        window.addEventListener('touchmove', drag, { passive: false });
+
+        window.addEventListener('mouseup', endDrag);
+        window.addEventListener('touchend', endDrag);
+
+        function getEventCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            let clientX, clientY;
+            
+            if (e.touches && e.touches.length > 0) {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+
+            // Convert to canvas coordinates (0-800 scale)
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
+        }
+
+        // Dragging Logic
+        function startDrag(e) {
+            if (!userImage) return;
+            isDragging = true;
+            const coords = getEventCoords(e);
+            dragStartX = coords.x;
+            dragStartY = coords.y;
+        }
+
+        function drag(e) {
+            if (!isDragging) return;
+            
+            // Prevent screen bouncing on mobile dragging
+            if (e.cancelable) e.preventDefault();
+
+            const coords = getEventCoords(e);
+            const dx = coords.x - dragStartX;
+            const dy = coords.y - dragStartY;
+
+            imgX += dx;
+            imgY += dy;
+
+            dragStartX = coords.x;
+            dragStartY = coords.y;
+            draw();
+        }
+
+        function endDrag() {
+            isDragging = false;
+        }
+
+        // --- Draw Loop & Canvas Engine ---
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (currentFormat === 'badge') {
+                drawBadgeFormat();
+            } else {
+                drawFrameFormat();
+            }
+        }
+
+        // Helper: Draw rounded corners path
+        function pathRoundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+
+        // Helper: Draw Barcode
+        function drawBarcode(ctx, x, y, width, height) {
+            ctx.fillStyle = '#07150E';
+            const numBars = 32;
+            const barW = width / numBars;
+            for (let i = 0; i < numBars; i++) {
+                // Procedural pseudo-random thickness & gaps
+                const val = Math.sin(i * 1.7) + Math.cos(i * 2.3);
+                if (val > -0.3) {
+                    const thick = Math.abs(val) > 0.8 ? 2 : 1;
+                    ctx.fillRect(x + i * barW, y, barW * thick * 0.7, height);
+                }
+            }
+        }
+
+        // Helper: Draw QR Code
+        function drawQRCode(ctx, x, y, size) {
+            ctx.fillStyle = '#07150E';
+            
+            // Draw outer box background
+            ctx.fillRect(x, y, size, size);
+            ctx.fillStyle = '#FDFBF7';
+            // Inner spacing
+            ctx.fillRect(x + 2, y + 2, size - 4, size - 4);
+            
+            ctx.fillStyle = '#07150E';
+            const modules = 21; // QR version 1 grid size
+            const moduleSize = (size - 4) / modules;
+            const startX = x + 2;
+            const startY = y + 2;
+            
+            // Helper to draw a finder pattern
+            function drawFinder(fx, fy) {
+                ctx.fillStyle = '#07150E';
+                ctx.fillRect(startX + fx * moduleSize, startY + fy * moduleSize, 7 * moduleSize, 7 * moduleSize);
+                ctx.fillStyle = '#FDFBF7';
+                ctx.fillRect(startX + (fx + 1) * moduleSize, startY + (fy + 1) * moduleSize, 5 * moduleSize, 5 * moduleSize);
+                ctx.fillStyle = '#07150E';
+                ctx.fillRect(startX + (fx + 2) * moduleSize, startY + (fy + 2) * moduleSize, 3 * moduleSize, 3 * moduleSize);
+            }
+            
+            // Render 3 Finder patterns
+            drawFinder(0, 0);
+            drawFinder(modules - 7, 0);
+            drawFinder(0, modules - 7);
+            
+            // Fill the rest with pseudo-random QR noise
+            ctx.fillStyle = '#07150E';
+            for (let r = 0; r < modules; r++) {
+                for (let c = 0; c < modules; c++) {
+                    // Skip finder pattern zones
+                    if ((r < 8 && c < 8) || (r < 8 && c >= modules - 8) || (r >= modules - 8 && c < 8)) {
+                        continue;
+                    }
+                    const hash = Math.sin(r * 12.9898 + c * 78.233) * 43758.5453;
+                    if ((hash - Math.floor(hash)) > 0.5) {
+                        ctx.fillRect(startX + c * moduleSize, startY + r * moduleSize, moduleSize + 0.5, moduleSize + 0.5);
+                    }
+                }
+            }
+        }
+
+        // Helper: Draw Palm Trees on Card
+        function drawPalmTreeOnCard(ctx, x, y, scale, angle, color) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(scale, scale);
+            ctx.rotate(angle);
+
+            // Trunk
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.quadraticCurveTo(15, -60, 5, -120);
+            ctx.stroke();
+
+            // Fronds (Leaves) - Bezier curves for maximum browser compatibility
+            ctx.fillStyle = color;
+            for (let i = 0; i < 5; i++) {
+                ctx.save();
+                ctx.translate(5, -120);
+                ctx.rotate((i * 45 - 90) * Math.PI / 180);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(15, -10, 30, 0);
+                ctx.quadraticCurveTo(15, 10, 0, 0);
+                ctx.fill();
+                ctx.restore();
+            }
+            ctx.restore();
+        }
+
+        // Render Format B: Builder ID Badge
+        function drawBadgeFormat() {
+            // Theme Colors
+            let primaryAccent, secondaryAccent, gradientBg, accentGlow;
+            if (currentTheme === 'sunset') {
+                primaryAccent = '#FFEE00'; // Yellow
+                secondaryAccent = '#FF007A'; // Pink
+                accentGlow = 'rgba(255, 0, 122, 0.4)';
+                gradientBg = ['#082013', '#113824', '#050E09'];
+            } else if (currentTheme === 'cyber') {
+                primaryAccent = '#00F0FF'; // Cyan
+                secondaryAccent = '#FF007A'; // Pink
+                accentGlow = 'rgba(0, 240, 255, 0.4)';
+                gradientBg = ['#04151B', '#092B35', '#020C10'];
+            } else { // Monochrome
+                primaryAccent = '#FFFFFF';
+                secondaryAccent = '#8E8E93';
+                accentGlow = 'rgba(255, 255, 255, 0.2)';
+                gradientBg = ['#1C1C1E', '#2C2C2E', '#111112'];
+            }
+
+            // 1. Draw Canvas background gradient
+            const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            bgGrad.addColorStop(0, gradientBg[0]);
+            bgGrad.addColorStop(0.5, gradientBg[1]);
+            bgGrad.addColorStop(1, gradientBg[2]);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 1b. Draw subtle cyberpunk backdrop grid on the canvas
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.025)';
+            ctx.lineWidth = 0;
+            const gridSize = 40;
+            for (let x = 0; x < canvas.width; x += gridSize) {
+                ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += gridSize) {
+                ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+            }
+
+            // 2. Draw Event Header Branding
+            ctx.textAlign = 'center';
+            ctx.fillStyle = primaryAccent;
+            ctx.font = '900 40px "Outfit", sans-serif';
+            ctx.fillText("HACKER HOUSE", 400, 68);
+
+            ctx.font = '700 28px "Rozha One", serif';
+            ctx.fillStyle = secondaryAccent;
+            ctx.fillText("गोवा", 400, 102);
+
+            ctx.font = '700 13px "Space Grotesk", sans-serif';
+            ctx.fillStyle = '#FFF';
+            ctx.letterSpacing = '5px';
+            ctx.fillText("OCT 28-31, 2026 • GOA, INDIA", 400, 132);
+             const cardX = 80;
+            const cardY = 160;
+            const cardW = 640;
+            const cardH = 790;
+            const cardRadius = 24;
+            // 3. Draw Lanyard Belt / Strap
+            // ctx.save();
+            // // Strap fabric (Forest green / dark)
+            // ctx.fillStyle = '#07150E';
+            // ctx.fillRect(400 - 18, 0, 36, cardY + 24);
+            // // Dynamic Accent Stripe down the center of the belt
+            // ctx.fillStyle = primaryAccent;
+            // ctx.fillRect(400 - 3, 0, 6, cardY + 24);
+            // ctx.restore();
+
+            // 4. Draw The Main Event ID Card Container
+           
+
+            // Card Shadow
+            ctx.save();
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.75)';
+            ctx.shadowBlur = 40;
+            ctx.shadowOffsetY = 20;
+
+            // Card Base Fill (Warm Cream/Off-white)
+            ctx.fillStyle = '#FDFBF7';
+            pathRoundRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
+            ctx.fill();
+            ctx.restore();
+
+            // Technical Grid Overlay on Card Background
+            ctx.strokeStyle = 'rgba(7, 21, 14, 0.03)';
+            ctx.lineWidth = 1;
+            for (let x = cardX; x < cardX + cardW; x += 20) {
+                ctx.beginPath(); ctx.moveTo(x, cardY); ctx.lineTo(x, cardY + cardH); ctx.stroke();
+            }
+            for (let y = cardY; y < cardY + cardH; y += 20) {
+                ctx.beginPath(); ctx.moveTo(cardX, y); ctx.lineTo(cardX + cardW, y); ctx.stroke();
+            }
+
+            // Draw Palm Trees on Card Background (inspired by site beach theme)
+            // Left palm tree
+            drawPalmTreeOnCard(ctx, cardX + 50, cardY + 280, 0.45, -0.15, 'rgba(17, 56, 36, 0.09)');
+            // Right palm tree
+            drawPalmTreeOnCard(ctx, cardX + cardW - 50, cardY + 310, 0.48, 0.15, 'rgba(17, 56, 36, 0.09)');
+
+            // Glowing Card Edge Stroke depending on theme
+            ctx.strokeStyle = secondaryAccent;
+            ctx.lineWidth = 4;
+            pathRoundRect(ctx, cardX, cardY, cardW, cardH, cardRadius);
+            ctx.stroke();
+
+            // Lanyard Slot Cutout
+            ctx.fillStyle = '#07150E';
+            pathRoundRect(ctx, 400 - 40, cardY + 16, 80, 16, 8);
+            ctx.fill();
+
+            // Metal Lanyard Clip/Buckle overlay on slot
+            ctx.fillStyle = '#8E8E93';
+            ctx.fillRect(400 - 15, cardY + 12, 30, 8);
+
+            // Clip & Draw user photo in the designated slot on the badge
+            const photoX = 130;
+            const photoY = 220;
+            const photoW = 540;
+            const photoH = 490;
+            const photoRadius = 16;
+
+            ctx.save();
+            pathRoundRect(ctx, photoX, photoY, photoW, photoH, photoRadius);
+            ctx.clip();
+
+            if (userImage) {
+                const w = userImage.width * imgScale;
+                const h = userImage.height * imgScale;
+                ctx.drawImage(userImage, imgX - w / 2, imgY - h / 2, w, h);
+            } else {
+                // Render a gorgeous placeholder graphic directly on canvas
+                ctx.fillStyle = '#0f301d';
+                ctx.fillRect(photoX, photoY, photoW, photoH);
+                
+                // Outer circle for body
+                ctx.fillStyle = primaryAccent;
+                ctx.beginPath();
+                ctx.arc(photoX + photoW / 2, photoY + photoH + 20, 160, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Inner circle for head
+                ctx.fillStyle = '#FDFBF7';
+                ctx.beginPath();
+                ctx.arc(photoX + photoW / 2, photoY + photoH / 2 - 40, 80, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Outer Frame for photo
+            ctx.strokeStyle = '#07150E';
+            ctx.lineWidth = 4;
+            pathRoundRect(ctx, photoX, photoY, photoW, photoH, photoRadius);
+            ctx.stroke();
+
+            // Tech brackets/crosshairs overlay on photo corners
+            ctx.strokeStyle = primaryAccent;
+            ctx.lineWidth = 3;
+            const bLen = 20; // Bracket length
+            // Top-left
+            ctx.beginPath(); ctx.moveTo(photoX + 8, photoY + 8 + bLen); ctx.lineTo(photoX + 8, photoY + 8); ctx.lineTo(photoX + 8 + bLen, photoY + 8); ctx.stroke();
+            // Top-right
+            ctx.beginPath(); ctx.moveTo(photoX + photoW - 8 - bLen, photoY + 8); ctx.lineTo(photoX + photoW - 8, photoY + 8); ctx.lineTo(photoX + photoW - 8, photoY + 8 + bLen); ctx.stroke();
+            // Bottom-left
+            ctx.beginPath(); ctx.moveTo(photoX + 8, photoY + photoH - 8 - bLen); ctx.lineTo(photoX + 8, photoY + photoH - 8); ctx.lineTo(photoX + 8 + bLen, photoY + photoH - 8); ctx.stroke();
+            // Bottom-right
+            ctx.beginPath(); ctx.moveTo(photoX + photoW - 8 - bLen, photoY + photoH - 8); ctx.lineTo(photoX + photoW - 8, photoY + photoH - 8); ctx.lineTo(photoX + photoW - 8, photoY + photoH - 8 - bLen); ctx.stroke();
+
+            // ID Details Text
+            const name = document.getElementById('nameInput').value.toUpperCase() || "ANONYMOUS BUILDER";
+            const title = document.getElementById('titleInput').value.toUpperCase() || "HACKER";
+            const role = document.getElementById('roleInput').value || "Builder";
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#07150E';
+
+            // Tag/Label for name
+            ctx.font = '700 11px "Space Mono", monospace';
+            ctx.fillStyle = 'rgba(7, 21, 14, 0.5)';
+            ctx.fillText("BUILDER ID / NAME", photoX, photoY + photoH + 34);
+
+            // Name
+            ctx.fillStyle = '#07150E';
+            ctx.font = '900 38px "Outfit", sans-serif';
+            ctx.fillText(name, photoX, photoY + photoH + 72);
+
+            // Title
+            ctx.font = '800 25px "Outfit", sans-serif';
+            ctx.fillStyle = secondaryAccent;
+            ctx.fillText(title, photoX, photoY + photoH + 112);
+
+            // Role / Tech Stack
+            ctx.font = '700 18px "Space Grotesk", sans-serif';
+            ctx.fillStyle = '#07150E';
+            ctx.fillText(role, photoX, photoY + photoH + 144);
+
+            // Dynamic technical data prints on the card (cyberpunk look)
+            ctx.font = '700 11px "Space Mono", monospace';
+            ctx.fillStyle = 'rgba(7, 21, 14, 0.45)';
+            ctx.fillText("SYS: SECURE-ALPHA", photoX, photoY + photoH + 175);
+            ctx.fillText("TICKET: #0247-G", photoX + 170, photoY + photoH + 175);
+
+            // Draw pseudo barcode on bottom left
+            drawBarcode(ctx, photoX, photoY + photoH + 195, 180, 32);
+
+            // Draw pseudo QR code next to barcode
+            drawQRCode(ctx, photoX + 210, photoY + photoH + 185, 45);
+
+            // Approved Rubber Stamp Effect
+            ctx.save();
+            ctx.translate(cardX + cardW - 145, cardY + cardH - 125);
+            ctx.rotate(-12 * Math.PI / 180);
+
+            ctx.strokeStyle = '#00A859';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(-80, -32, 160, 64);
+
+            ctx.fillStyle = '#00A859';
+            ctx.font = '900 18px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('APPROVED', 0, -4);
+            ctx.font = '700 10px "Space Grotesk", sans-serif';
+            ctx.fillText('GOA 2026 RESIDENCY', 0, 15);
+            ctx.restore();
+        }
+
+        // Render Format A: PFP Frame/Overlay
+        function drawFrameFormat() {
+            // Clip user photo to cover full canvas
+            ctx.save();
+            if (userImage) {
+                const w = userImage.width * imgScale;
+                const h = userImage.height * imgScale;
+                ctx.drawImage(userImage, imgX - w / 2, imgY - h / 2, w, h);
+            }
+            ctx.restore();
+
+            // Draw Branded Border Frame
+            const borderWidth = 30;
+            ctx.lineWidth = borderWidth;
+            ctx.strokeStyle = '#07150E'; // Dark green border
+            ctx.strokeRect(borderWidth / 2, borderWidth / 2, canvas.width - borderWidth, canvas.height - borderWidth);
+
+            // Inner Accent Border Line
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#FFEE00'; // Yellow frame border line
+            ctx.strokeRect(borderWidth + 2, borderWidth + 2, canvas.width - (borderWidth + 2) * 2, canvas.height - (borderWidth + 2) * 2);
+
+            // Overlay Event Graphics at the Bottom
+            const overlayH = 110;
+            const overlayY = canvas.height - overlayH - borderWidth;
+
+            // Semi-transparent brand background banner at bottom
+            ctx.fillStyle = 'rgba(7, 21, 14, 0.95)';
+            ctx.fillRect(borderWidth, overlayY, canvas.width - borderWidth * 2, overlayH);
+
+            // Banner Top Border Accent
+            ctx.fillStyle = '#FF007A';
+            ctx.fillRect(borderWidth, overlayY, canvas.width - borderWidth * 2, 4);
+
+            // Text on banner
+            ctx.textAlign = 'center';
+            
+            // "HACKER HOUSE GOA"
+            ctx.fillStyle = '#FFEE00';
+            ctx.font = '900 32px "Outfit", sans-serif';
+            ctx.fillText("HACKER HOUSE", canvas.width / 2, overlayY + 45);
+
+            // "GOA 2026" / Devfolio tag
+            ctx.fillStyle = '#FFF';
+            ctx.font = '700 14px "Space Grotesk", sans-serif';
+            ctx.letterSpacing = '3px';
+            ctx.fillText("GOA • OCT 28-31, 2026", canvas.width / 2, overlayY + 80);
+
+            // Hindi "गोवा" Graphic on Left side
+            ctx.fillStyle = '#FF007A';
+            ctx.font = '700 32px "Rozha One", serif';
+            ctx.textAlign = 'left';
+            ctx.fillText("गोवा", borderWidth + 30, overlayY + 65);
+
+            // Status label on right side
+            ctx.fillStyle = '#00F0FF';
+            ctx.font = '900 16px "Outfit", sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText("BUILDER", canvas.width - borderWidth - 30, overlayY + 60);
+        }
+
+        // Live text changes listener
+        document.getElementById('nameInput').addEventListener('input', draw);
+        document.getElementById('titleInput').addEventListener('input', draw);
+        document.getElementById('roleInput').addEventListener('input', draw);
+
+        // Download PNG file directly
+        function downloadImage() {
+            const link = document.createElement('a');
+            const formatName = currentFormat === 'badge' ? 'ID_Badge' : 'PFP_Frame';
+            const nameVal = document.getElementById('nameInput').value.replace(/\s+/g, '_') || 'Builder';
+            
+            link.download = `HH_Goa_2026_${formatName}_${nameVal}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+
+            // Confetti explosion for premium feel!
+            confetti({
+                particleCount: 150,
+                spread: 80,
+                origin: { y: 0.65 },
+                colors: ['#FFEE00', '#FF007A', '#00F0FF', '#1b4d34']
+            });
+        }
+
+        // Share pre-filled caption to X
+        function shareToX() {
+            let text = "";
+            const currentURL = window.location.origin + window.location.pathname;
+
+            if (currentFormat === 'badge') {
+                const titleVal = document.getElementById('titleInput').value.toUpperCase();
+                text = `I just generated my official Hacker House Goa 2026 ID card as a [${titleVal}]! 🌴⚡️\n\nGenerate yours instantly and join 247 builders on the sand! ⬇️\n\n#FrameInGoa`;
+            } else {
+                text = `Rocking the HH Goa 2026 profile picture frame! Ready to lock in and ship under the palm trees. 🌴🌊\n\nGet your #FrameInGoa profile overlay here: ⬇️\n\n`;
+            }
+
+            const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(currentURL)}`;
+            window.open(shareUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
